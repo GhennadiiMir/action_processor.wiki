@@ -97,7 +97,7 @@ This is main method describing entire processing logic step-by-step
 
 Inside it we usually place:
 
-1) optional lists of required and|or allowed params:
+#### 1) optional lists of required and|or allowed params:
 
 ```ruby
   def run
@@ -110,7 +110,7 @@ Errors will be logged:
 * if some of params named in `required_params` are missing
 * if `allowed_params` specified and will be passed any named param not included in `required_params` and `allowed_params` lists
 
-2) list of all steps
+### 2) list of all steps
 
 The list of steps usually a good overview of what the processor should do. Consequent `step` executed only if all previous steps did not produce any errors.
 
@@ -146,7 +146,7 @@ We can pass additional named params to the `step` and `step_always`:
   end
   # ...
 ```
-__Note 1__: we can't just put 
+__Note 1__: (Avoid this!) we can't just put 
 
 ```ruby
     @invoice.lines.each |line|
@@ -154,7 +154,7 @@ __Note 1__: we can't just put
     end
 ```
 
-instead of `step :validate_lines` since if the `@invoice` will no be found expression `@invoice.lines` will raise an error.
+instead of `step :validate_lines` since if the `@invoice` will not be found the expression `@invoice.lines` will raise an error.
 
 __Note 2__: We use `step_always` inside the loop through lines since we want to validate all lines and send error messages for all invalid lines to the user.
 
