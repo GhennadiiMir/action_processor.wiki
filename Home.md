@@ -2,8 +2,8 @@
 We use `ActionProcessor` by calling class method `run` like this:
 
 ```ruby
-@resilt = Payments::SendMoney.run params.permit(:payer_id, :payee_id, :amount)
-@resilt.success? # => true
+@result = Payments::SendMoney.run params.permit(:payer_id, :payee_id, :amount)
+@result.success? # => true
 ```
 
 Example implementation:
