@@ -2,8 +2,8 @@
 We use `ActionProcessor` by calling class method `run` like this:
 
 ```ruby
-@result = Payments::SendMoney.run params.permit(:payer_id, :payee_id, :amount)
-@result.success? # => true
+result = Payments::SendMoney.run params.permit(:payer_id, :payee_id, :amount)
+result.success? # => true
 ```
 
 Example implementation:
@@ -86,7 +86,7 @@ end
 Usually we expose two types of significant instance variables
 
 1. for safer internal use like: `new_balance = payer.balance - amount` instead of `new_balance = @payer.balance - @amount`
-2. for usage outside the class: `redirect_to payment_url(@resilt.payment)`
+2. for usage outside the class: `redirect_to payment_url(result.payment)`
 
 So we advise to split list of variables into to portions, the people who review/debug the code can understand 
 which variables meant to be used outside the class at a glance.
@@ -192,13 +192,13 @@ Useful helper for usage in API controllers, for example:
 
 ```ruby
   def create
-    @resilt = Payments::SendMoney.run payment_params
-    render json: @resilt.json_outcome
+    result = Payments::SendMoney.run payment_params
+    render json: result.json_outcome
   end
 ```
 It returns data by calling `successful_json` or `failed_json` depending on errors' presence.
 
-Method `successful_json` usually should be overwritten in your Processo class, since defined version just provide `{ success: true }` which is not informative enough.
+Method `successful_json` usually should be overwritten in your Processor class, since defined version just provide `{ success: true }` which is not informative enough.
 
 ## ActionProcessor::Errors
 
@@ -207,8 +207,8 @@ Usually we extract errors occurred when Processor for three reasons:
 ### Inspect errors for debug purposes
 
 ```ruby
-@resilt = Payments::SendMoney.run payment_params
-puts @resilt.errors.all
+result = Payments::SendMoney.run payment_params
+puts result.errors.all
 # => [{:messages=>["You have have no enough funds"], :step=>:update_balances_and_create_payment, :attribute=>:amount}]
 ```
 
@@ -217,25 +217,25 @@ We will get a `Hash` with all data about errors: messages, attributes which thos
 ### Show error messages to the user
 
 ```ruby
-@resilt = Payments::SendMoney.run payment_params
+result = Payments::SendMoney.run payment_params
 
-@resilt.errors.full_messages # => ["Your account is blocked, you unable to send money", ["Payee should be selected"]]
-puts @resilt.errors.full_messages.join("; ") # => we'll have one string with semicolon-separated messages
+result.errors.full_messages # => ["Your account is blocked, you unable to send money", ["Payee should be selected"]]
+puts result.errors.full_messages.join("; ") # => we'll have one string with semicolon-separated messages
 ```
 
 ### Errors grouped by input field to display in the form
 
 ```ruby
-@resilt = Payments::SendMoney.run payment_params
+result = Payments::SendMoney.run payment_params
 
 # get messages to show aside "Payee" field in the form
-@resilt.errors.for_attribute(:payee_id) # => ["Payee should be selected"]
+result.errors.for_attribute(:payee_id) # => ["Payee should be selected"]
 
 # get general messages which not related to any field
-@resilt.errors.for_attribute(:not_specified) # => ["Your account is blocked, you unable to send money"]
+result.errors.for_attribute(:not_specified) # => ["Your account is blocked, you unable to send money"]
 
 # get all messages for sending to javascript frontend
-render json: @resilt.errors.grouped_by_attribute
+render json: result.errors.grouped_by_attribute
 # => { not_specified: ["Your account is blocked, you unable to send money"], payee_id: ["Payee should be selected"]}
 ```
 
