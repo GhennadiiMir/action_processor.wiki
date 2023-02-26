@@ -221,8 +221,8 @@ We will get a `Hash` with all data about errors: messages, attributes which thos
 ```ruby
 result = Payments::SendMoney.run payment_params
 
-result.errors.full_messages # => ["Your account is blocked, you unable to send money", ["Payee should be selected"]]
-puts result.errors.full_messages.join("; ") # => we'll have one string with semicolon-separated messages
+result.errors.messages # => ["Your account is blocked, you unable to send money", ["Payee should be selected"]]
+puts result.errors.messages.join("; ") # => we'll have one string with semicolon-separated messages
 ```
 
 ### Errors grouped by input field to display in the form
