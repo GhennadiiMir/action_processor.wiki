@@ -97,7 +97,7 @@ This is main method describing entire processing logic step-by-step
 
 Inside it we usually place:
 
-#### 1) optional lists of required and|or allowed params:
+##### 1) optional lists of required and|or allowed params:
 
 ```ruby
   def run
@@ -110,7 +110,7 @@ Errors will be logged:
 * if some of params named in `required_params` are missing
 * if `allowed_params` specified and will be passed any named param not included in `required_params` and `allowed_params` lists
 
-### 2) list of all steps
+##### 2) list of all steps
 
 The list of steps usually a good overview of what the processor should do. Consequent `step` executed only if all previous steps did not produce any errors.
 
