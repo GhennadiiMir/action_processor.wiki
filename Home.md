@@ -204,7 +204,7 @@ Method `successful_json` usually should be overwritten in your Processor class, 
 
 ## ActionProcessor::Errors
 
-Usually we extract errors occurred when Processor for three reasons:
+Usually we extract errors occurred from Processor for three reasons:
 
 ### Inspect errors for debug purposes
 
