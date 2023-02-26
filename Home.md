@@ -81,7 +81,7 @@ end
 
 ## ActionProcessor::Base
 
-### Optimal usege of attr_reader
+### Optimal usage of attr_reader
 
 Usually we expose two types of significant instance variables
 
@@ -112,14 +112,14 @@ Errors will be logged:
 
 2) list of all steps
 
-The list of steps usually a good overview of what processo should do. Consequent `step` executed only if all previous steps did not produce any errors.
+The list of steps usually a good overview of what the processor should do. Consequent `step` executed only if all previous steps did not produce any errors.
 
 If you need to execute a step even if any previous step failed, use `step_always`. This could be useful, for example:
 * to prepare redirect_url depending on errors presence 
 * to produce custom error messages
 * when we need to perform all reasonable validations even if previous failed, so user will get relevant information to edit all wrong fields
 
-Steps could be wraped inside transaction. In this case any `fail!` method inside wrapped steps will not only add an error but also raile `ActiveRecord::Rollback` error.
+Steps could be wrapped inside transaction. In this case any `fail!` method inside wrapped steps will not only add an error but also raise `ActiveRecord::Rollback` error.
 
 We can pass additional named params to the `step` and `step_always`:
 
@@ -173,7 +173,7 @@ First parameter could be:
 * array of String - several error messages
 * object derived from ActiveRecord::Model class - Processor will extract errors from it
 
-Second parameter is optional, it specifies the input field id to whicj provided message(s) belong. This is useful for placing every message aside of relevant field in the form.
+Second parameter is optional, it specifies the input field id to which provided message(s) belong. This is useful for placing every message aside of relevant field in the form.
 
 Example of usage:
 * `fail! "Your account is blocked"`
@@ -212,7 +212,7 @@ puts @resilt.errors.all
 # => [{:messages=>["You have have no enough funds"], :step=>:update_balances_and_create_payment, :attribute=>:amount}]
 ```
 
-We will get a `Hash` with all data about errors: messages, attributes which those messages related to and even step which raised every error. If error was raisen outside of any step, we'll see `step: :not_specified`.
+We will get a `Hash` with all data about errors: messages, attributes which those messages related to and even step which raised every error. If error was raised outside of any step, we'll see `step: :not_specified`.
 
 ### Show error messages to the user
 
@@ -234,7 +234,7 @@ puts @resilt.errors.full_messages.join("; ") # => we'll have one string with sem
 # get general messages which not related to any field
 @resilt.errors.for_attribute(:not_specified) # => ["Your account is blocked, you unable to send money"]
 
-# get all messages for sennding to javascript frontend
+# get all messages for sending to javascript frontend
 render json: @resilt.errors.grouped_by_attribute
 # => { not_specified: ["Your account is blocked, you unable to send money"], payee_id: ["Payee should be selected"]}
 ```
