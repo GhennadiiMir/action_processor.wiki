@@ -174,6 +174,7 @@ First parameter could be:
 * String - error message
 * array of String - several error messages
 * object derived from ActiveRecord::Model class - Processor will extract errors from it
+* ActionProcessor::Errors object - useful when you run one processor from another and want to pass occured errors up
 
 Second parameter is optional, it specifies the input field id to which provided message(s) belong. This is useful for placing every message aside of relevant field in the form.
 
@@ -183,6 +184,7 @@ Example of usage:
 * `fail! ["Amount should be positive", "Payee should be selected"]`
 * `fail! ["Password should contain digits", "Password should be at least 6 symbols long"], :password`
 * `fail! @order unless @order.save`
+* `fail! other_processor_result.errors`
 
 ### `success?` and `errors?` methods
 
