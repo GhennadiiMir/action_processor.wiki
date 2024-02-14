@@ -146,15 +146,19 @@ We can pass additional named params to the `step` and `step_always`:
   end
   # ...
 ```
-__Note 1__: (Avoid this!) we can't just put 
+__Note 1__: (Avoid this!) we can't just put this code in `run` method:
 
 ```ruby
-    @invoice.lines.each |line|
-      step_always :validate_line, line: line
+  def run
+    ...
+    @invoice.lines.each |line| # if previous step(s) failed we can have @invoice == nil
+      step_always :validate_line, line: line 
     end
+    ...
+  end
 ```
 
-instead of `step :validate_lines` since if the `@invoice` will not be found the expression `@invoice.lines` will raise an error.
+Instead please use separate step like `step :validate_lines` which will be omitted if errors occured, so will not be performed if Invoice not found. Also this provides better readibility of the code.
 
 __Note 2__: We use `step_always` inside the loop through lines since we want to validate all lines and send error messages for all invalid lines to the user.
 
